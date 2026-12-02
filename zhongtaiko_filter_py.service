@@ -3,7 +3,7 @@ Description=Zhong Taiko Filter Script
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 /usr/lib/zhongtaiko-filter/zhongtaiko_filter.py
+ExecStart=/usr/bin/python3 /usr/lib/zhongtaiko_filter_py/zhongtaiko_filter_py.py
 
 # Permissions
 User=root

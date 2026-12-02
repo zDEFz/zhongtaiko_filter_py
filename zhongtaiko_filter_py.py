@@ -21,7 +21,6 @@ for attempt in range(50):
         time.sleep(0.1)
 else:
     log_error(f"Device not found: {DEVICE_PATH}")
-    log_error(f"Device error: {e}")
     sys.exit(1)
 
 # 2) Open device with minimal setup
@@ -30,9 +29,10 @@ try:
     dev.grab()
     fd = dev.fd
 except Exception as e:
+    log_error(f"Device error: {e}")
     sys.exit(1)
 
-log("✅ Taiko filter running (ultra-optimized)")
+print("✅ Taiko filter running", flush=True)
 
 # 3) Pre-configure uinput with minimal capabilities
 ui = UInput(
@@ -45,15 +45,13 @@ ui = UInput(
 TARGET_KEYS = frozenset([ecodes.KEY_D, ecodes.KEY_F, ecodes.KEY_J, ecodes.KEY_K])
 EV_KEY = ecodes.EV_KEY
 
-# 5) Ultra-optimized main loop - no select(), direct blocking read
+# 5) Block until input is available
 try:
-    read_event = dev.read_one
     write_event = ui.write_event
     syn = ui.syn
     
-    while True:
-        event = read_event()
-        if event and event.type == EV_KEY and event.code in TARGET_KEYS:
+    for event in dev.read_loop():
+        if event.type == EV_KEY and event.code in TARGET_KEYS:
             write_event(event)
             syn()
 

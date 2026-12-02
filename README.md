@@ -1,9 +1,9 @@
 # zhongtaiko_filter_py
 
 `zhongtaiko_filter_py` is a minimal evdev-based input filter for ZhongTaiko [Pro] drum controllers.  
-It eliminates ghost keypresses by grabbing the raw input device and forwarding only legitimate hit events (`D`, `F`, `J`, `K`) through a virtual input device.
+It grabs the raw input device and forwards only `D`, `F`, `J`, and `K` key events through a virtual input device, blocking other keys emitted by the drum.
 
-This ensures cleaner input for games like *Taiko no Tatsujin*, where phantom key events can cause dropped combos or misfires.
+This can prevent unwanted shortcuts and other stray keys from reaching applications. It cannot distinguish a phantom `D`, `F`, `J`, or `K` event from a legitimate hit, and it does not modify the drum firmware.
 
 ## 🛠️ How It Works
 
